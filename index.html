@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="top">
+      <div>
+        <p class="tag">DAILY PLANNER</p>
+        <h1>Task Manager</h1>
+        <p class="subtitle">Keep track of what matters today.</p>
+      </div>
+      <div class="date-box" id="today-date"></div>
+    </header>
+
+    <section class="stats" aria-label="Task summary">
+      <article class="stat-card"><span>Total tasks</span><strong id="total-count">0</strong></article>
+      <article class="stat-card"><span>Pending</span><strong id="pending-count">0</strong></article>
+      <article class="stat-card"><span>Completed</span><strong id="completed-count">0</strong></article>
+    </section>
+
+    <section class="panel">
+      <h2>Add a task</h2>
+      <form id="task-form">
+        <label class="sr-only" for="task-title">Task title</label>
+        <input id="task-title" type="text" maxlength="90" placeholder="Enter a task..." required>
+        <select id="task-priority" aria-label="Task priority">
+          <option value="Medium">Medium priority</option>
+          <option value="High">High priority</option>
+          <option value="Low">Low priority</option>
+        </select>
+        <input id="task-date" type="date" aria-label="Due date">
+        <button class="primary" type="submit" id="submit-button">Add task</button>
+      </form>
+      <p id="form-message" class="form-message" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <div class="list-heading">
+        <div>
+          <h2>My tasks</h2>
+          <p class="muted">Edit, complete or remove your tasks.</p>
+        </div>
+        <input id="search-input" class="search" type="search" placeholder="Search tasks..." aria-label="Search tasks">
+      </div>
+
+      <nav class="filters" aria-label="Task filters">
+        <button class="filter active" type="button" data-filter="All">All</button>
+        <button class="filter" type="button" data-filter="Pending">Pending</button>
+        <button class="filter" type="button" data-filter="Completed">Completed</button>
+      </nav>
+
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty-message" class="empty">No tasks to show. Add a task to get started.</p>
+      <div class="progress-area">
+        <div class="progress-label"><span>Completion progress</span><strong id="progress-text">0%</strong></div>
+        <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+      </div>
+    </section>
+    <footer>Tasks are saved in this browser using localStorage.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
